@@ -12,9 +12,9 @@
   "page"
  ],
  "match": "entity name (also the name before any bracket; names under 6 characters skipped) found in the record title or holder",
- "synced_utc": "2026-11-25T00:04:28Z",
+ "synced_utc": "2026-12-16T07:27:09Z",
  "entities_checked": 307,
- "count": 152,
+ "count": 153,
  "entities": {
   "llandough-primary-school": {
    "name": "Llandough Primary School",
@@ -1366,7 +1366,7 @@
   },
   "ty-mawr-great-house-farm": {
    "name": "Tŷ Mawr (Great House Farm)",
-   "count": 22,
+   "count": 23,
    "records": [
     {
      "id": "EV-0723",
@@ -1567,6 +1567,16 @@
      "status": "NOT YET FOUND",
      "holder": "Not identified. Family title papers were removed from the farmhouse c.1950–52 (EV-0026); estate collections at the National Library of Wales and Glamorgan Archives are the first places to search.",
      "page": "/research/missing-records/#mr-0001"
+    },
+    {
+     "id": "AR-0026",
+     "kind": "artifact",
+     "title": "Painted reconstruction map of the Tŷ Mawr farmstead and surrounding fields",
+     "date_display": "date not recorded; received 16 Dec 2026",
+     "date_sort": null,
+     "status": "catalogued (illustration, not a historical record)",
+     "holder": "Family image batch received 16 Dec 2026 (details in private ledger)",
+     "page": null
     },
     {
      "id": "AR-0025",
