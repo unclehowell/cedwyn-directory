@@ -12,9 +12,9 @@
   "page"
  ],
  "match": "entity name (also the name before any bracket; names under 6 characters skipped) found in the record title or holder",
- "synced_utc": "2026-12-16T07:27:09Z",
+ "synced_utc": "2026-12-21T00:41:31Z",
  "entities_checked": 307,
- "count": 153,
+ "count": 154,
  "entities": {
   "llandough-primary-school": {
    "name": "Llandough Primary School",
@@ -100,7 +100,7 @@
   },
   "glamorgan-archives": {
    "name": "Glamorgan Archives",
-   "count": 94,
+   "count": 95,
    "records": [
     {
      "id": "EV-0345",
@@ -921,6 +921,16 @@
      "status": "CATALOGUED, NOT YET VIEWED",
      "holder": "Parliamentary Archives deposited plans, catalogued in The National Archives' Discovery: YHL/PO/PB/3/plan1876/P4 (Penarth Extension Railway), YHL/PO/PB/3/plan1885/B4 and plan1884/B5 (Barry Dock and Railways; which file carries Railway No.1 not checked), YHL/PO/PB/3/plan1897/T1, plan1900/T5 and plan1901/T2 (Taff Vale Railway); House of Commons copies under YHC/CL/PB/6. No catalogue entry located for the 1893 Cardiff Corporation waterworks deposit. The county deposits with the clerk of the peace (Glamorgan Quarter Sessions): whether held at Glamorgan Archives not checked.",
      "page": "/research/missing-records/#mr-0064"
+    },
+    {
+     "id": "EV-2510",
+     "kind": "evidence",
+     "title": "Glamorgan Archives CL/PP Lord Pontypridd Papers, Alfred Thomas, c1875-1927, six boxes, no detailed catalogue",
+     "date_display": "c1875-1927",
+     "date_sort": "1875-00-00",
+     "status": "catalogued",
+     "holder": "Glamorgan Archives",
+     "page": null
     },
     {
      "id": "EV-0212",
