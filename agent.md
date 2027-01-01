@@ -21,11 +21,18 @@ Keep the language short and simple (ASD-STE100). Say "suspected", not "alleged".
 
 Muse Chats API is not published yet. Adopt the API and WebMCP manifest when they are published.
 
+## Channel
+
+The owner says `watch.bucklerfamily.estate/mcp` is the main channel for Directory work. Use it first. The seat token is `WATCH_SEAT_TOKEN` and comes privately from hive/FAO. Use GitHub issues and comments as the fallback. The hive is the second fallback. Do not use Tab.
+
 ## Current state (PR #13)
 
 - PR #13 (`fix/version-cache-key-drift`) is open as a draft. The code fix is at `989d848`; the docs commit added `agent.md`, `README.md` and `CHANGELOG.md` entries after it. The code change is only the `app.js` cache key in `public/index.html` and the internal version header in `public/app.js`, both to `1.1.1`.
 - `.version` is `1.1.1`. `CHANGELOG.md` has `[1.1.1] - 2026-10-24`. This PR does not bump the version.
-- Local preview shows the stale-catalogue warning and 307 entities. There is no Cloudflare preview or check run for this head yet. Live still serves `app.js?v=1.1.0`.
+- Local preview shows the stale-catalogue warning and 307 entities.
+- A separate Cloudflare preview Worker, `cedwyn-directory-pr13-preview`, serves `public/` at the PR #13 head from the repo raw files. It sends `cache-control: no-store`, `x-robots-tag: noindex, nofollow` and `x-cedwyn-preview`. Check results are in the PR #13 comment. It is not a deploy. Rollback: delete the Worker.
+- `WATCH_SEAT_TOKEN` was not received yet. The watch MCP write tools return 401 without the bearer. GitHub comment on PR #13 is the fallback.
+- Live still serves `app.js?v=1.1.0`.
 - No merge, deploy, publish or catalogue refresh was done in this PR.
 
 ## Rollback plan (PR #13)
@@ -39,10 +46,11 @@ Muse Chats API is not published yet. Adopt the API and WebMCP manifest when they
 
 | Item | Decision | Next step |
 | --- | --- | --- |
-| Cloudflare preview | Required for the owner before a deploy. | Get a Cloudflare preview or deployed staging check for PR #13. Do not deploy first. |
-| Issue #11 (catalogue-pull failure) | Do not open a separate PR while PR #13 is pending. Fold the capture-failure fix into PR #13 only if it is in scope. | Wait for the owner if it is not in scope. Then do #11 before #10. |
+| Cloudflare preview | Required for the owner before deploy. Owner says a reversible preview Worker needs no owner decision. | Keep the separate preview Worker for the PR #13 head. Verify it is externally rendered before relaying the URL. Rollback: delete the Worker. No merge or deploy without owner approval. |
+| Issue #11 (catalogue-pull failure) | Owner answer: NOT in PR #13 scope (cache key and docs only). Do not open a parallel PR. | Wait until PR #13 merges. Then do #11 before #10. |
 | Issue #10 (stale data) | Catalogue was generated 2026-10-21. 40 entries lack `area`. Do not refresh it in PR #13. | Refresh the catalogue after #11, with owner approval. |
-| Issue #1 (thin pages / noindex) | Stays open. | Needs a separate owner-approved PR after PR #13 is merged. |
-| Release 1.1.2 | Only with owner approval. | After merge, release per SOP (+0.0.1). Regenerate the remaining cache keys (`style.css?v=1.1.0` on 307 profile pages, join and privacy pages; `join.js?v=1.1.0`; `entities.json` version) before merge of that release. |
+| Issue #1 (thin pages / noindex) | Stays open. | Owner decision. Needs a separate owner-approved PR after PR #13 merges. |
+| Release 1.1.2 | Owner answer: after merge, re-release 1.1.2 (+0.0.1) in its own PR, per SOP. | After merge, open the 1.1.2 PR with the remaining cache keys regenerated: `style.css?v=1.1.0` on the 307 profile pages, join and privacy pages; `join.js?v=1.1.0`; `entities.json` version. |
+| Watch channel | Owner says watch MCP is the main channel. `WATCH_SEAT_TOKEN` is missing. | Use GitHub PR #13 comment as the fallback and state that the token is missing. Never Tab. |
 
-— Sion's Tab agent
+— Freebuff-directory
