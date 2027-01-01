@@ -1,4 +1,4 @@
-/* Cedwyn Estate directory — search, cards, profiles. v1.1.1 · Cedwyn editors */
+/* Cedwyn Estate directory — search, cards, profiles. v1.1.1 · Sion's Tab agent */
 (function(){
 var D=null,MEM=[],cat='',shown=24,last=[];
 var $=function(s){return document.querySelector(s)};
@@ -43,7 +43,56 @@ function search(q){
     if(sc>0)out.push([sc,e]);
   });
   out.sort(function(a,b){return b[0]-a[0]||a[1].name.localeCompare(b[1].name)});
-  if(out.length&&(u{var q=$('#q').value.trim();shown=24;render(search(q),q);}
+  if(out.length&&(toks.length||kws.length)){var top=out[0][0],cut=Math.max(3,top*0.45);out=out.filter(function(x){return x[0]>=cut})}
+  return out.map(function(x){return x[1]});
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function acts(e){
+  var a=[];
+  if(e.phone)a.push('<a class="act" href="tel:'+esc(e.phone.replace(/[^0-9+]/g,''))+'">Call</a>');
+  if(e.email)a.push('<a class="act" href="mailto:'+esc(e.email)+'">Email</a>');
+  if(e.website)a.push('<a class="act" href="'+esc(e.website)+'" rel="noopener">Website</a>');
+  return a.length?'<p class="acts">'+a.join('')+'</p>':'';
+}
+function socn(u){var m=/(facebook|instagram|twitter|x|linkedin|tiktok|youtube)\.com/i.exec(u);var n=m?m[1].toLowerCase():'link';return {x:'X',twitter:'X',facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn',tiktok:'TikTok',youtube:'YouTube'}[n]||n}
+function card(e){
+  var t=[];if(e.area)t.push(e.area);if(e.food_rating)t.push('Food hygiene '+e.food_rating);if(e.heritage)t.push(e.heritage);if(e.member)t.push('Member');
+  var sub=(e.labels&&e.labels.length?e.labels.slice(0,2).join(' · '):(D.types[e.type]||''));
+  return '<li><button class="card" type="button" data-id="'+esc(e.id)+'"><h2>'+esc(e.name)+'</h2><p>'+esc(sub)+'</p><div class="tags">'+t.map(function(x){return x.indexOf('<span')===0?x:'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div></button>'+acts(e)+'</li>';
+}
+function render(list,q){
+  last=list;var r=$('#res');
+  var lab=cat?(D.categories.filter(function(c){return c[0]===cat})[0]||['',''])[1]:'';
+  $('#meta').textContent=(q||cat)?(list.length+(list.length===1?' result':' results')+(lab?' in '+lab:'')):(D.count+' businesses, venues, schools, churches, clubs and heritage sites · updated '+D.generated);
+  r.innerHTML=list.slice(0,shown).map(card).join('')+(list.length>shown?'<li><button class="more" type="button" id="more">Show more</button></li>':'');
+}
+function facts(e){
+  var rows=[];function r(k,v){if(v)rows.push('<dt>'+k+'</dt><dd>'+v+'</dd>')}
+  r('What',esc((e.labels||[]).slice(0,3).join('; ')));r('Type',esc(D.types[e.type]||e.type));r('Area',esc(e.area));
+  r('Address',esc([e.address,e.postcode].filter(Boolean).join(', ')));
+  if(e.website)r('Website','<a href="'+esc(e.website)+'" rel="noopener">'+esc(e.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>');
+  if(e.email)r('Email','<a href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a>');
+  if(e.phone)r('Phone','<a href="tel:'+esc(e.phone.replace(/[^0-9+]/g,''))+'">'+esc(e.phone)+'</a>');
+  if(e.socials&&e.socials.length)r('Social',e.socials.map(function(u){return '<a href="'+esc(u)+'" rel="noopener">'+esc(socn(u))+'</a>'}).join(' · '));
+  r('Opening hours',esc(e.hours));
+  if(e.food_rating)r('Food hygiene rating',esc(String(e.food_rating).replace(/([a-z])([A-Z])/g,'$1 $2')+(e.food_rating_date&&!/^19/.test(e.food_rating_date)?' (inspected '+e.food_rating_date+')':'')));
+  if(e.company_no)r('Company number','<a href="https://find-and-update.company-information.service.gov.uk/company/'+esc(e.company_no)+'" rel="noopener">'+esc(e.company_no)+'</a>'+(e.company_status?' · '+esc(e.company_status):'')+(e.incorporated?' · incorporated '+esc(e.incorporated):''));
+  if(e.charity_no)r('Charity number',esc(e.charity_no));
+  r('Heritage',esc(e.heritage));r('Period',esc(e.period));r('Offers',esc(e.offer));
+  if(e.lat)r('Map','<a href="https://www.openstreetmap.org/?mlat='+e.lat+'&mlon='+e.lon+'#map=18/'+e.lat+'/'+e.lon+'" rel="noopener">Open map</a>');
+  return acts(e)+'<dl class="facts">'+rows.join('')+'</dl>';
+}
+function open(id){
+  var e=D.entities.concat(MEM).filter(function(x){return x.id===id})[0];if(!e)return;
+  var src=(e.sources||[]).map(function(u){return '<li><a href="'+esc(u)+'" rel="noopener">'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))+'</a></li>'}).join('');
+  var desc=(e.description||'').replace(' ','');
+  $('#dlgc').innerHTML='<button class="ib x" type="button" id="dx" aria-label="Close">×</button><p class="kicker">'+esc(D.types[e.type]||(e.member?'Member':''))+(e.area?' · '+esc(e.area):'')+'</p><h1>'+esc(e.name)+'</h1>'+(desc?'<p class="lede">'+esc(desc)+'</p>':'')+facts(e)+
+   (src?'<details class="src"><summary>Sources · last checked '+esc(e.last_checked||'')+'</summary><ul>'+src+'</ul></details>':'')+
+   '<p class="own"><a class="btn" href="'+(e.member?'join/':'p/'+esc(e.id)+'/')+'">'+(e.member?'Update your profile':'Open full page')+'</a> <a href="join/?for='+esc(e.id)+'">Is this yours?</a></p>'+(e['case']?'':'');
+  var d=$('#dlg');if(d.showModal&&!d.open)d.showModal();$('#dx').onclick=function(){d.close()};
+  if(location.hash!=='#/p/'+id)history.replaceState(null,'','#/p/'+id);
+}
+function run(){var q=$('#q').value.trim();shown=24;render(search(q),q);}
 var EX=['fix my car','cater a party','teach my kids','show me local history'];
 function checkFreshness(){
   var el=$('#freshness');
