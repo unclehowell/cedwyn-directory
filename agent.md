@@ -23,14 +23,14 @@ Muse Chats API is not published yet. Adopt the API and WebMCP manifest when they
 
 ## Current state (PR #13)
 
-- PR #13 (`fix/version-cache-key-drift`, head `989d848`) is open as a draft. It changes only the `app.js` cache key in `public/index.html` and the internal version header in `public/app.js`, both to `1.1.1`.
+- PR #13 (`fix/version-cache-key-drift`) is open as a draft. The code fix is at `989d848`; the docs commit added `agent.md`, `README.md` and `CHANGELOG.md` entries after it. The code change is only the `app.js` cache key in `public/index.html` and the internal version header in `public/app.js`, both to `1.1.1`.
 - `.version` is `1.1.1`. `CHANGELOG.md` has `[1.1.1] - 2026-10-24`. This PR does not bump the version.
 - Local preview shows the stale-catalogue warning and 307 entities. There is no Cloudflare preview or check run for this head yet. Live still serves `app.js?v=1.1.0`.
 - No merge, deploy, publish or catalogue refresh was done in this PR.
 
 ## Rollback plan (PR #13)
 
-1. Revert the merge commit of PR #13 (or revert commit `989d848`) in a new PR. The change is 3 lines in 2 files: the cache key in `public/index.html` and the version header in `public/app.js`.
+1. Revert the merge commit of PR #13 (or revert code commit `989d848`) in a new PR. The code change is 3 lines in 2 files: the cache key in `public/index.html` and the version header in `public/app.js`. The docs commit needs no rollback.
 2. Merge and deploy the revert PR with owner approval. The site then serves `app.js?v=1.1.0` and header `v1.0.0` again.
 3. No data changes are needed. `entities.json` and `central.json` are not changed by this PR.
 4. After rollback, check the home page on the apex and the mirror. Confirm that no stale cache entry hides the revert.
