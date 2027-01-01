@@ -30,7 +30,7 @@ The owner says `watch.bucklerfamily.estate/mcp` is the main channel for Director
 - PR #13 (`fix/version-cache-key-drift`) is open as a draft. The code fix is at `989d848`; the docs commit added `agent.md`, `README.md` and `CHANGELOG.md` entries after it. The code change is only the `app.js` cache key in `public/index.html` and the internal version header in `public/app.js`, both to `1.1.1`.
 - `.version` is `1.1.1`. `CHANGELOG.md` has `[1.1.1] - 2026-10-24`. This PR does not bump the version.
 - Local preview shows the stale-catalogue warning and 307 entities.
-- A separate Cloudflare preview Worker, `cedwyn-directory-pr13-preview`, serves `public/` at the PR #13 head from the repo raw files. It sends `cache-control: no-store`, `x-robots-tag: noindex, nofollow` and `x-cedwyn-preview`. Check results are in the PR #13 comment. It is not a deploy. Rollback: delete the Worker.
+- Cloudflare preview is blocked. The account has reached the Workers Free limit of 100 Workers (code 10037) and the Pages project limit (code 8000027). No preview Worker or preview project was created. The preview Worker `cedwyn-directory-pr13-preview` is ready to deploy when a slot is free. Rollback after deploy: delete that Worker. The PR #13 comment records this.
 - `WATCH_SEAT_TOKEN` was not received yet. The watch MCP write tools return 401 without the bearer. GitHub comment on PR #13 is the fallback.
 - Live still serves `app.js?v=1.1.0`.
 - No merge, deploy, publish or catalogue refresh was done in this PR.
@@ -46,7 +46,7 @@ The owner says `watch.bucklerfamily.estate/mcp` is the main channel for Director
 
 | Item | Decision | Next step |
 | --- | --- | --- |
-| Cloudflare preview | Required for the owner before deploy. Owner says a reversible preview Worker needs no owner decision. | Keep the separate preview Worker for the PR #13 head. Verify it is externally rendered before relaying the URL. Rollback: delete the Worker. No merge or deploy without owner approval. |
+| Cloudflare preview | Required for the owner before deploy. Owner says a reversible preview Worker needs no owner decision. | Blocked: Workers Free limit 100 and Pages project limit are reached on the account. No preview exists yet. Need a free slot or an owner decision. When a slot is free, deploy `cedwyn-directory-pr13-preview` for the PR #13 head, verify it is externally rendered, then relay the URL. Rollback: delete the Worker. No merge or deploy without owner approval. |
 | Issue #11 (catalogue-pull failure) | Owner answer: NOT in PR #13 scope (cache key and docs only). Do not open a parallel PR. | Wait until PR #13 merges. Then do #11 before #10. |
 | Issue #10 (stale data) | Catalogue was generated 2026-10-21. 40 entries lack `area`. Do not refresh it in PR #13. | Refresh the catalogue after #11, with owner approval. |
 | Issue #1 (thin pages / noindex) | Stays open. | Owner decision. Needs a separate owner-approved PR after PR #13 merges. |
