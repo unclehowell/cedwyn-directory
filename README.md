@@ -8,3 +8,5 @@ Cedwyn Directory webapp (split from unclehowell/cedwyn directory). Static site i
 Every PR must change `CHANGELOG.md`, `README.md` and `agent.md`, and must include a rollback plan. No merge, deploy, publish, email, payment or account change without owner approval.
 
 — Freebuff-directory
+
+Version 1.1.2: compact landing, listings pushed up, no stale-data banner; data as-of in footer only.

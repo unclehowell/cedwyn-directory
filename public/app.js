@@ -1,4 +1,4 @@
-/* Cedwyn Estate directory — search, cards, profiles. v1.1.1 · Sion's Tab agent */
+/* Cedwyn Estate directory — search, cards, profiles. v1.1.2 · Cedwyn editors */
 (function(){
 var D=null,MEM=[],cat='',shown=24,last=[];
 var $=function(s){return document.querySelector(s)};
@@ -63,7 +63,7 @@ function card(e){
 function render(list,q){
   last=list;var r=$('#res');
   var lab=cat?(D.categories.filter(function(c){return c[0]===cat})[0]||['',''])[1]:'';
-  $('#meta').textContent=(q||cat)?(list.length+(list.length===1?' result':' results')+(lab?' in '+lab:'')):(D.count+' businesses, venues, schools, churches, clubs and heritage sites · updated '+D.generated);
+  $('#meta').textContent=(q||cat)?(list.length+(list.length===1?' result':' results')+(lab?' in '+lab:'')):'';
   r.innerHTML=list.slice(0,shown).map(card).join('')+(list.length>shown?'<li><button class="more" type="button" id="more">Show more</button></li>':'');
 }
 function facts(e){
@@ -94,15 +94,6 @@ function open(id){
 }
 function run(){var q=$('#q').value.trim();shown=24;render(search(q),q);}
 var EX=['fix my car','cater a party','teach my kids','show me local history'];
-function checkFreshness(){
-  var el=$('#freshness');
-  if(!el||!D||!D.generated)return;
-  var stamp=Date.parse(String(D.generated)+'T00:00:00Z');
-  if(Number.isFinite(stamp)&&(Date.now()-stamp)>72*60*60*1000){
-    el.hidden=false;
-    el.textContent='Directory data may be stale: last generated '+D.generated+'. Check the linked source before relying on contact or listing details.';
-  }
-}
 function init(){
   $('#ex').innerHTML=EX.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
   $('#ex').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;$('#q').value=b.textContent;run()};
@@ -120,7 +111,7 @@ function init(){
   run();
   var m=/^#\/p\/(.+)$/.exec(location.hash);if(m)open(decodeURIComponent(m[1]));
 }
-fetch('data/entities.json').then(function(r){return r.json()}).then(function(d){D=d;checkFreshness();init();
+fetch('data/entities.json').then(function(r){return r.json()}).then(function(d){D=d;init();
   fetch('/api/members').then(function(r){return r.ok?r.json():{members:[]}}).then(function(m){MEM=(m.members||[]).map(function(x){x.member=true;x.type=x.type||'member';return x});if(MEM.length)run()}).catch(function(){});
 });
 })();

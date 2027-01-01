@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2] - 2027-01-01
+
+### Changed
+- Purged the stale-data warning and count line from the landing (owner: ai slop); compact data as-of in footer only.
+- Compact vertical spacing and card/row heights; content pushed up.
+- Version/cache keys aligned to 1.1.2.
+
 ## [1.1.1] - 2026-10-24
 
 ### Improved

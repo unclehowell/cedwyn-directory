@@ -60,3 +60,7 @@ The owner says `watch.bucklerfamily.estate/mcp` is the main channel for Director
 | Watch channel | Owner says watch MCP is the main channel. `WATCH_SEAT_TOKEN` is missing. | Use GitHub PR #13 comment as the fallback and state that the token is missing. Never Tab. |
 
 — Freebuff-directory
+
+## Owner direction 2027-01-01 16:58 GMT
+
+Push everything up: vertical spacing and row/card heights were too high. The count line and stale-data warning are purged as ai slop; honest as-of only compactly in the footer. Implemented in this pending PR #13 at v1.1.2; externally openable preview required before deploy.
