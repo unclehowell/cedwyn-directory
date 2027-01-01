@@ -1,2 +1,10 @@
 # cedwyn-directory
-Cedwyn Directory webapp (split from unclehowell/cedwyn directory)
+Cedwyn Directory webapp (split from unclehowell/cedwyn directory). Static site in `public/`; join API on `/api/*`.
+
+- [agent.md](agent.md): rigid SOP for Directory work, PR rules, current state, rollback plan and decision list.
+- [CHANGELOG.md](CHANGELOG.md): release notes.
+- [APP-README.md](APP-README.md): build and hosting notes.
+
+Every PR must change `CHANGELOG.md`, `README.md` and `agent.md`, and must include a rollback plan. No merge, deploy, publish, email, payment or account change without owner approval.
+
+— Sion's Tab agent
