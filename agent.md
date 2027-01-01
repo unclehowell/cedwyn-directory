@@ -30,7 +30,13 @@ The owner says `watch.bucklerfamily.estate/mcp` is the main channel for Director
 - PR #13 (`fix/version-cache-key-drift`) is open as a draft. The code fix is at `989d848`; the docs commit added `agent.md`, `README.md` and `CHANGELOG.md` entries after it. The code change is only the `app.js` cache key in `public/index.html` and the internal version header in `public/app.js`, both to `1.1.1`.
 - `.version` is `1.1.1`. `CHANGELOG.md` has `[1.1.1] - 2026-10-24`. This PR does not bump the version.
 - Local preview shows the stale-catalogue warning and 307 entities.
-- Cloudflare preview is blocked. The account has reached the Workers Free limit of 100 Workers (code 10037) and the Pages project limit (code 8000027). No preview Worker or preview project was created. The preview Worker `cedwyn-directory-pr13-preview` is ready to deploy when a slot is free. Rollback after deploy: delete that Worker. The PR #13 comment records this.
+- Cloudflare preview is live as a non-production Direct Upload deployment on the existing project `bucklerfamily-directory` (project id `43e38b80-0f07-4222-8d7a-88c84111afc3`, account `42a4a8d7bfb96321118ada213638d050`). No new project or Worker was created and no slot was freed.
+  - Deployment ID: `a7985692-a13e-4412-8f93-3c5fdc894500`.
+  - URL: https://a7985692.bucklerfamily-directory.pages.dev (alias https://fix-version-cache-key-drift.bucklerfamily-directory.pages.dev).
+  - Source: full `public/` set at PR #13 code head `989d848` and docs head `a827ccf` (commit hash on the deployment is `a827ccf96221995dcf2d989f02d270e45245d509`); the changed files are the `app.js` cache key in `public/index.html` and the version header in `public/app.js`, both `1.1.1`. This docs commit changes `agent.md` only.
+  - External render check (browser, 2027-01-01): `app.js?v=1.1.1` loaded; stale warning shown ("Directory data may be stale: last generated 2026-10-21..."); page reports 307 businesses, sidebar "Everything 307", 24 cards shown; profile pages, join, privacy, style.css and data JSON return 200.
+  - Production is untouched. Live `https://bucklerfamily.estate/directory/` and the project root still serve `app.js?v=1.1.0`.
+  - Rollback: delete deployment `a7985692-a13e-4412-8f93-3c5fdc894500` on project `bucklerfamily-directory`. Production does not change.
 - `WATCH_SEAT_TOKEN` was not received yet. The watch MCP write tools return 401 without the bearer. GitHub comment on PR #13 is the fallback.
 - Live still serves `app.js?v=1.1.0`.
 - No merge, deploy, publish or catalogue refresh was done in this PR.
@@ -46,7 +52,7 @@ The owner says `watch.bucklerfamily.estate/mcp` is the main channel for Director
 
 | Item | Decision | Next step |
 | --- | --- | --- |
-| Cloudflare preview | Required for the owner before deploy. Owner says a reversible preview Worker needs no owner decision. | Blocked: Workers Free limit 100 and Pages project limit are reached on the account. No preview exists yet. Need a free slot or an owner decision. When a slot is free, deploy `cedwyn-directory-pr13-preview` for the PR #13 head, verify it is externally rendered, then relay the URL. Rollback: delete the Worker. No merge or deploy without owner approval. |
+| Cloudflare preview | Required for the owner before deploy. Owner says a reversible preview needs no owner decision. Do not free or delete slots. | Done: non-production Direct Upload deployment `a7985692-a13e-4412-8f93-3c5fdc894500` on existing project `bucklerfamily-directory`. URL https://a7985692.bucklerfamily-directory.pages.dev (alias https://fix-version-cache-key-drift.bucklerfamily-directory.pages.dev). Verified externally rendered: `app.js?v=1.1.1`, stale warning, 307 entities. Production untouched. Rollback: delete that deployment. No merge or deploy without owner approval. |
 | Issue #11 (catalogue-pull failure) | Owner answer: NOT in PR #13 scope (cache key and docs only). Do not open a parallel PR. | Wait until PR #13 merges. Then do #11 before #10. |
 | Issue #10 (stale data) | Catalogue was generated 2026-10-21. 40 entries lack `area`. Do not refresh it in PR #13. | Refresh the catalogue after #11, with owner approval. |
 | Issue #1 (thin pages / noindex) | Stays open. | Owner decision. Needs a separate owner-approved PR after PR #13 merges. |
