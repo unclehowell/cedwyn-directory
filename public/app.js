@@ -1,4 +1,4 @@
-/* Cedwyn Estate directory — search, cards, profiles. v1.1.1 · Sion's Tab agent */
+/* Cedwyn Estate directory — search, cards, profiles. v1.1.2 · Cedwyn editors */
 (function(){
 var D=null,MEM=[],cat='',shown=24,last=[];
 var $=function(s){return document.querySelector(s)};
