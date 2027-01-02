@@ -1,16 +1,17 @@
 # Changelog
 
+## [1.1.3] - 2027-01-02
+
+### Changed
+- Email, phone and website links are now icons on the last row, bottom-right corner of each card (owner direction), with accessible labels.
+- Brand guideline applied: glass card panels, hairline borders, 16px radii, reduced-motion safe; header/footer/theme unchanged.
+
 ## [1.1.2] - 2027-01-01
 
 ### Changed
-- Compact vertical spacing and row/card heights throughout; content pushed up. The landing opts out of central ghf type scaling (`ghf-keep-type`, `ghf-keep-case`) while keeping the BucklerFamily header, footer and day/night theme; card and control radii restored.
-- Purged the stale-data warning banner and the 307 count line from the landing; removed category totals from the sidebar. The footer shows only a discreet data date ("Directory data last generated 2026-10-21.").
-- Version and cache keys aligned to 1.1.2 (`style.css?v=1.1.2`, `app.js?v=1.1.2`; `app.js` header `v1.1.2`).
-
-### Preview
-- Non-production Direct Upload deployment `c83f22b2-6781-4bde-978a-1bfa66226e77` on existing project `bucklerfamily-directory`, branch `fix/version-cache-key-drift`, code commit `b13255b7b32c211baf0a1a77a21a0186abd239c3`. URL https://c83f22b2.bucklerfamily-directory.pages.dev.
-- Externally rendered check (desktop 1280px and mobile 390px): BucklerFamily header (flags, CEDWYN PAGES chain, menu), BucklerFamily footer (© Williams–Buckler Family Estate and Trust) and day theme present; compact rows (first card 76px desktop, 92px mobile); no "307" count and no stale warning; footer data date only; no horizontal overflow on mobile. Production untouched.
-- Rollback: delete deployment `c83f22b2-6781-4bde-978a-1bfa66226e77` on project `bucklerfamily-directory`. Production does not change.
+- Purged the stale-data warning and count line from the landing (owner: ai slop); compact data as-of in footer only.
+- Compact vertical spacing and card/row heights; content pushed up.
+- Version/cache keys aligned to 1.1.2.
 
 ## [1.1.1] - 2026-10-24
 

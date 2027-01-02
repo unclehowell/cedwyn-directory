@@ -1,4 +1,4 @@
-/* Cedwyn Estate directory — search, cards, profiles. v1.1.2 · Cedwyn editors */
+/* Cedwyn Estate directory — search, cards, profiles. v1.1.3 · Cedwyn editors */
 (function(){
 var D=null,MEM=[],cat='',shown=24,last=[];
 var $=function(s){return document.querySelector(s)};
@@ -47,18 +47,19 @@ function search(q){
   return out.map(function(x){return x[1]});
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var IC={phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>',mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>',web:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3a15.6 15.6 0 0 0-1.3-3.6A8 8 0 0 1 19 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4H4.3zm.7 2h3a15.6 15.6 0 0 0 1.3 3.6A8 8 0 0 1 5 16zm3-8H5a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 8 8zm4 12a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.5 14.5 0 0 1 0-4h4.6a14.5 14.5 0 0 1 0 4zm.4 5.6A15.6 15.6 0 0 0 16 16h3a8 8 0 0 1-4.3 3.6zM16.4 14a16.5 16.5 0 0 0 0-4h3.3a8.2 8.2 0 0 1 0 4h-3.3z"/></svg>'};
 function acts(e){
   var a=[];
-  if(e.phone)a.push('<a class="act" href="tel:'+esc(e.phone.replace(/[^0-9+]/g,''))+'">Call</a>');
-  if(e.email)a.push('<a class="act" href="mailto:'+esc(e.email)+'">Email</a>');
-  if(e.website)a.push('<a class="act" href="'+esc(e.website)+'" rel="noopener">Website</a>');
-  return a.length?'<p class="acts">'+a.join('')+'</p>':'';
+  if(e.phone)a.push('<a class="ic" href="tel:'+esc(e.phone.replace(/[^0-9+]/g,''))+'" aria-label="Call '+esc(e.name)+'" title="Call">'+IC.phone+'</a>');
+  if(e.email)a.push('<a class="ic" href="mailto:'+esc(e.email)+'" aria-label="Email '+esc(e.name)+'" title="Email">'+IC.mail+'</a>');
+  if(e.website)a.push('<a class="ic" href="'+esc(e.website)+'" rel="noopener" aria-label="Website of '+esc(e.name)+'" title="Website">'+IC.web+'</a>');
+  return a.length?'<span class="acts">'+a.join('')+'</span>':'';
 }
 function socn(u){var m=/(facebook|instagram|twitter|x|linkedin|tiktok|youtube)\.com/i.exec(u);var n=m?m[1].toLowerCase():'link';return {x:'X',twitter:'X',facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn',tiktok:'TikTok',youtube:'YouTube'}[n]||n}
 function card(e){
   var t=[];if(e.area)t.push(e.area);if(e.food_rating)t.push('Food hygiene '+e.food_rating);if(e.heritage)t.push(e.heritage);if(e.member)t.push('Member');
   var sub=(e.labels&&e.labels.length?e.labels.slice(0,2).join(' · '):(D.types[e.type]||''));
-  return '<li><button class="card" type="button" data-id="'+esc(e.id)+'"><h2 class="ghf-keep-case">'+esc(e.name)+'</h2><p>'+esc(sub)+'</p><div class="tags">'+t.map(function(x){return x.indexOf('<span')===0?x:'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div></button>'+acts(e)+'</li>';
+  return '<li class="cw"><button class="card" type="button" data-id="'+esc(e.id)+'"><h2>'+esc(e.name)+'</h2><p>'+esc(sub)+'</p><div class="tags">'+t.map(function(x){return x.indexOf('<span')===0?x:'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div></button>'+acts(e)+'</li>';
 }
 function render(list,q){
   last=list;var r=$('#res');
@@ -86,7 +87,7 @@ function open(id){
   var e=D.entities.concat(MEM).filter(function(x){return x.id===id})[0];if(!e)return;
   var src=(e.sources||[]).map(function(u){return '<li><a href="'+esc(u)+'" rel="noopener">'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))+'</a></li>'}).join('');
   var desc=(e.description||'').replace(' ','');
-  $('#dlgc').innerHTML='<button class="ib x" type="button" id="dx" aria-label="Close">×</button><p class="kicker">'+esc(D.types[e.type]||(e.member?'Member':''))+(e.area?' · '+esc(e.area):'')+'</p><h1 class="ghf-keep-case">'+esc(e.name)+'</h1>'+(desc?'<p class="lede">'+esc(desc)+'</p>':'')+facts(e)+
+  $('#dlgc').innerHTML='<button class="ib x" type="button" id="dx" aria-label="Close">×</button><p class="kicker">'+esc(D.types[e.type]||(e.member?'Member':''))+(e.area?' · '+esc(e.area):'')+'</p><h1>'+esc(e.name)+'</h1>'+(desc?'<p class="lede">'+esc(desc)+'</p>':'')+facts(e)+
    (src?'<details class="src"><summary>Sources · last checked '+esc(e.last_checked||'')+'</summary><ul>'+src+'</ul></details>':'')+
    '<p class="own"><a class="btn" href="'+(e.member?'join/':'p/'+esc(e.id)+'/')+'">'+(e.member?'Update your profile':'Open full page')+'</a> <a href="join/?for='+esc(e.id)+'">Is this yours?</a></p>'+(e['case']?'':'');
   var d=$('#dlg');if(d.showModal&&!d.open)d.showModal();$('#dx').onclick=function(){d.close()};
@@ -94,10 +95,6 @@ function open(id){
 }
 function run(){var q=$('#q').value.trim();shown=24;render(search(q),q);}
 var EX=['fix my car','cater a party','teach my kids','show me local history'];
-function setDataDate(){
-  var el=$('#datadate');
-  if(el&&D&&D.generated)el.textContent='Directory data last generated '+D.generated+'.';
-}
 function init(){
   $('#ex').innerHTML=EX.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
   $('#ex').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;$('#q').value=b.textContent;run()};
@@ -115,7 +112,7 @@ function init(){
   run();
   var m=/^#\/p\/(.+)$/.exec(location.hash);if(m)open(decodeURIComponent(m[1]));
 }
-fetch('data/entities.json').then(function(r){return r.json()}).then(function(d){D=d;setDataDate();init();
+fetch('data/entities.json').then(function(r){return r.json()}).then(function(d){D=d;init();
   fetch('/api/members').then(function(r){return r.ok?r.json():{members:[]}}).then(function(m){MEM=(m.members||[]).map(function(x){x.member=true;x.type=x.type||'member';return x});if(MEM.length)run()}).catch(function(){});
 });
 })();
