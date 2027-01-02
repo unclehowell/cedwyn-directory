@@ -1,4 +1,4 @@
-/* Cedwyn Estate directory — search, cards, profiles. v1.0.0 · Sion's Tab agent */
+/* Cedwyn Estate directory — search, cards, profiles. v1.1.2 · Cedwyn editors */
 (function(){
 var D=null,MEM=[],cat='',shown=24,last=[];
 var $=function(s){return document.querySelector(s)};
@@ -55,15 +55,24 @@ function acts(e){
   return a.length?'<p class="acts">'+a.join('')+'</p>':'';
 }
 function socn(u){var m=/(facebook|instagram|twitter|x|linkedin|tiktok|youtube)\.com/i.exec(u);var n=m?m[1].toLowerCase():'link';return {x:'X',twitter:'X',facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn',tiktok:'TikTok',youtube:'YouTube'}[n]||n}
+function icons(e){
+  var n=esc(e.name),a=[];
+  if(e.email)a.push('<a class="ic" href="mailto:'+esc(e.email)+'" aria-label="Email '+n+'" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>');
+  if(e.phone)a.push('<a class="ic" href="tel:'+esc(e.phone.replace(/[^0-9+]/g,''))+'" aria-label="Call '+n+'" title="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>');
+  if(e.website)a.push('<a class="ic" href="'+esc(e.website)+'" rel="noopener" aria-label="Website for '+n+'" title="Website"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></a>');
+  return a.length?'<div class="ics">'+a.join('')+'</div>':'';
+}
 function card(e){
   var t=[];if(e.area)t.push(e.area);if(e.food_rating)t.push('Food hygiene '+e.food_rating);if(e.heritage)t.push(e.heritage);if(e.member)t.push('Member');
   var sub=(e.labels&&e.labels.length?e.labels.slice(0,2).join(' · '):(D.types[e.type]||''));
-  return '<li><button class="card" type="button" data-id="'+esc(e.id)+'"><h2>'+esc(e.name)+'</h2><p>'+esc(sub)+'</p><div class="tags">'+t.map(function(x){return x.indexOf('<span')===0?x:'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div></button>'+acts(e)+'</li>';
+  var tg=t.map(function(x){return x.indexOf('<span')===0?x:'<span class="tag">'+esc(x)+'</span>'}).join('');
+  var ic=icons(e);
+  return '<li class="item"><div class="card" data-id="'+esc(e.id)+'"><button class="cop" type="button" data-id="'+esc(e.id)+'"><h2 class="ghf-keep-case">'+esc(e.name)+'</h2><p>'+esc(sub)+'</p></button>'+((tg||ic)?'<div class="last"><div class="tags">'+tg+'</div>'+ic+'</div>':'')+'</div></li>';
 }
 function render(list,q){
   last=list;var r=$('#res');
   var lab=cat?(D.categories.filter(function(c){return c[0]===cat})[0]||['',''])[1]:'';
-  $('#meta').textContent=(q||cat)?(list.length+(list.length===1?' result':' results')+(lab?' in '+lab:'')):(D.count+' businesses, venues, schools, churches, clubs and heritage sites · updated '+D.generated);
+  $('#meta').textContent=(q||cat)?(list.length+(list.length===1?' result':' results')+(lab?' in '+lab:'')):'';
   r.innerHTML=list.slice(0,shown).map(card).join('')+(list.length>shown?'<li><button class="more" type="button" id="more">Show more</button></li>':'');
 }
 function facts(e){
@@ -86,29 +95,24 @@ function open(id){
   var e=D.entities.concat(MEM).filter(function(x){return x.id===id})[0];if(!e)return;
   var src=(e.sources||[]).map(function(u){return '<li><a href="'+esc(u)+'" rel="noopener">'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))+'</a></li>'}).join('');
   var desc=(e.description||'').replace(' ','');
-  $('#dlgc').innerHTML='<button class="ib x" type="button" id="dx" aria-label="Close">×</button><p class="kicker">'+esc(D.types[e.type]||(e.member?'Member':''))+(e.area?' · '+esc(e.area):'')+'</p><h1>'+esc(e.name)+'</h1>'+(desc?'<p class="lede">'+esc(desc)+'</p>':'')+facts(e)+
+  $('#dlgc').innerHTML='<button class="ib x" type="button" id="dx" aria-label="Close">×</button><p class="kicker">'+esc(D.types[e.type]||(e.member?'Member':''))+(e.area?' · '+esc(e.area):'')+'</p><h1 class="ghf-keep-case">'+esc(e.name)+'</h1>'+(desc?'<p class="lede">'+esc(desc)+'</p>':'')+facts(e)+
    (src?'<details class="src"><summary>Sources · last checked '+esc(e.last_checked||'')+'</summary><ul>'+src+'</ul></details>':'')+
-   '<p class="own"><a class="btn" href="'+(e.member?'join/':'p/'+esc(e.id)+'/')+'">'+(e.member?'Update your profile':'Open full page')+'</a> <a href="join/?for='+esc(e.id)+'">Is this yours?</a></p>'+(e['case']?'':'');
+   '<p class="own">'+(e.unverified?'':'<a class="btn" href="'+(e.member?'join/':'p/'+esc(e.id)+'/')+'">'+(e.member?'Update your profile':'Open full page')+'</a> ')+'<a href="join/?for='+esc(e.id)+'">Is this yours?</a></p>'+(e['case']?'':'');
   var d=$('#dlg');if(d.showModal&&!d.open)d.showModal();$('#dx').onclick=function(){d.close()};
   if(location.hash!=='#/p/'+id)history.replaceState(null,'','#/p/'+id);
 }
 function run(){var q=$('#q').value.trim();shown=24;render(search(q),q);}
 var EX=['fix my car','cater a party','teach my kids','show me local history'];
-function checkFreshness(){
-  var el=$('#freshness');
-  if(!el||!D||!D.generated)return;
-  var stamp=Date.parse(String(D.generated)+'T00:00:00Z');
-  if(Number.isFinite(stamp)&&(Date.now()-stamp)>72*60*60*1000){
-    el.hidden=false;
-    el.textContent='Directory data may be stale: last generated '+D.generated+'. Check the linked source before relying on contact or listing details.';
-  }
+function setDataDate(){
+  var el=$('#datadate');
+  if(el&&D&&D.generated)el.textContent='Directory data last generated '+D.generated+'.';
 }
 function init(){
   $('#ex').innerHTML=EX.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
   $('#ex').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;$('#q').value=b.textContent;run()};
   $('#f').onsubmit=function(ev){ev.preventDefault();run();$('#q').blur()};
   $('#q').oninput=function(){clearTimeout(window._t);window._t=setTimeout(run,180)};
-  $('#res').onclick=function(ev){var m=ev.target.closest('#more');if(m){shown+=24;render(last,$('#q').value);return}var c=ev.target.closest('.card');if(c)open(c.getAttribute('data-id'))};
+  $('#res').onclick=function(ev){var m=ev.target.closest('#more');if(m){shown+=24;render(last,$('#q').value);return}if(ev.target.closest('a'))return;var c=ev.target.closest('.card');if(c)open(c.getAttribute('data-id'))};
   var side=$('#side'),mb=$('#menu');
   function sideOpen(o){side.hidden=!o;mb.setAttribute('aria-expanded',o?'true':'false')}
   mb.onclick=function(){sideOpen(side.hidden)};$('#close').onclick=function(){sideOpen(false)};
@@ -120,7 +124,7 @@ function init(){
   run();
   var m=/^#\/p\/(.+)$/.exec(location.hash);if(m)open(decodeURIComponent(m[1]));
 }
-fetch('data/entities.json').then(function(r){return r.json()}).then(function(d){D=d;checkFreshness();init();
+Promise.all([fetch('data/entities.json').then(function(r){return r.json()}),fetch('data/entities-additions.json').then(function(r){return r.ok?r.json():{entities:[]}}).catch(function(){return{entities:[]}})]).then(function(res){var d=res[0],add=res[1]||{};if(add.entities&&add.entities.length){var ids={};d.entities.forEach(function(e){ids[e.id]=1});add.entities.forEach(function(e){if(!ids[e.id]){d.entities.push(e);ids[e.id]=1}});d.count=d.entities.length;if(add.generated&&(!d.generated||add.generated>d.generated))d.generated=add.generated}D=d;setDataDate();init();
   fetch('/api/members').then(function(r){return r.ok?r.json():{members:[]}}).then(function(m){MEM=(m.members||[]).map(function(x){x.member=true;x.type=x.type||'member';return x});if(MEM.length)run()}).catch(function(){});
 });
 })();
