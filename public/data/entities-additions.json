@@ -1,0 +1,885 @@
+{
+ "generated": "2027-01-02",
+ "note": "Entities added after the 2026-10-21 snapshot. Each entry has its sources and is marked unverified: not yet confirmed with the business.",
+ "count": 35,
+ "entities": [
+  {
+   "id": "lord-and-butler",
+   "name": "Lord & Butler",
+   "type": "business",
+   "category": "retail",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Model shop"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "The Old Warehouse, Penarth Road",
+   "postcode": "CF11 8TT",
+   "website": "https://lordandbutler.com/",
+   "phone": "+44 29 2066 7225",
+   "hours": "Mo-Sa 10:00-16:30",
+   "lat": 51.45713,
+   "lon": -3.19787,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/node/7690145092",
+    "https://lordandbutler.com/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true,
+   "socials": [
+    "https://www.facebook.com/LordandButler",
+    "https://twitter.com/LordandButler"
+   ]
+  },
+  {
+   "id": "drum-depot",
+   "name": "Drum Depot",
+   "type": "business",
+   "category": "retail",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Musical instrument shop"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "The Old Warehouse, Penarth Road",
+   "postcode": "CF11 8TT",
+   "website": "https://www.drumdepot.co.uk/",
+   "phone": "+44 29 2022 0120",
+   "lat": 51.4572,
+   "lon": -3.19808,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/node/7690145093",
+    "https://www.drumdepot.co.uk/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "elephant-beds",
+   "name": "Elephant Beds",
+   "type": "business",
+   "category": "home",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Bed shop"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "The Old Warehouse, Penarth Road",
+   "postcode": "CF11 8UT",
+   "website": "https://www.elephantbeds.co.uk/",
+   "phone": "+44 29 2037 1579",
+   "hours": "Mo-Sa 09:00-18:00; Su 10:30-16:30",
+   "lat": 51.45731,
+   "lon": -3.1984,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/node/7690145094",
+    "https://www.elephantbeds.co.uk/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "plumbstop",
+   "name": "Plumbstop",
+   "type": "business",
+   "category": "home",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Bathroom showroom"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Riverside Park, Penarth Road",
+   "postcode": "CF11 8TT",
+   "website": "https://plumbstop.co.uk/",
+   "email": "cardiff.showroom@plumbstop.co.uk",
+   "lat": 51.45762,
+   "lon": -3.19781,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/node/7690147731",
+    "https://plumbstop.co.uk/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true,
+   "socials": [
+    "https://www.instagram.com/plumbstop_cardiff"
+   ]
+  },
+  {
+   "id": "buy-and-go-cars",
+   "name": "Buy & Go Cars",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Riverside Park, Penarth Road",
+   "postcode": "",
+   "website": "https://www.buyandgocars.co.uk/",
+   "phone": "+44 29 2034 1582",
+   "hours": "Mo-Sa 09:30-18:00; Su 10:00-17:00",
+   "lat": 51.45777,
+   "lon": -3.1977,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/node/7690147732",
+    "https://www.buyandgocars.co.uk/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "selco-builders-warehouse",
+   "name": "Selco Builders Warehouse",
+   "type": "business",
+   "category": "trades",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Builders merchant"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Glynstell Close",
+   "postcode": "CF11 8AQ",
+   "website": "https://www.selcobw.com/branches/branch/view/county/wales/name/cardiff-hadfield-road",
+   "phone": "+44 29 2036 7700",
+   "hours": "Mo-Fr 06:30-18:00; Sa 07:00-16:00; Su 10:00-16:00",
+   "lat": 51.4654,
+   "lon": -3.19584,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/node/10180478668",
+    "https://www.selcobw.com/branches/branch/view/county/wales/name/cardiff-hadfield-road"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "cardiff-honda",
+   "name": "Cardiff Honda",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "230 Penarth Road",
+   "postcode": "CF11 8TU",
+   "lat": 51.4646,
+   "lon": -3.19368,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27145663"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "renault-cardiff",
+   "name": "Renault Cardiff",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penarth Road",
+   "postcode": "CF11 8UU",
+   "lat": 51.4629,
+   "lon": -3.19333,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27145691"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "sytner-select-cardiff",
+   "name": "Sytner Select Cardiff",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penarth Road",
+   "postcode": "CF11 8TT",
+   "website": "https://www.sytner.co.uk/sytner-select/dealerships/cardiff",
+   "lat": 51.46203,
+   "lon": -3.194,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27145693",
+    "https://www.sytner.co.uk/sytner-select/dealerships/cardiff"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "shurgard-self-storage-cardiff",
+   "name": "Shurgard Self-Storage",
+   "type": "business",
+   "category": "industry",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Self storage"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "234 Penarth Road",
+   "postcode": "CF11 8TU",
+   "website": "https://www.shurgard.com/en-gb/self-storage-uk/cardiff/cardiff",
+   "lat": 51.46341,
+   "lon": -3.19514,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27145722",
+    "https://www.shurgard.com/en-gb/self-storage-uk/cardiff/cardiff"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "dreams-cardiff",
+   "name": "Dreams",
+   "type": "business",
+   "category": "home",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Bed shop"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "242 Penarth Road, Lyon Close Industrial Estate",
+   "postcode": "CF11 8TU",
+   "website": "https://www.dreams.co.uk/store/cardiff-penarth-road",
+   "phone": "+44 29 2002 4815",
+   "hours": "Mo-Tu 10:00-19:00; We-Fr 10:00-18:00; Sa 09:00-18:00; Su 11:00-17:00",
+   "lat": 51.46099,
+   "lon": -3.19747,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27157747",
+    "https://www.dreams.co.uk/store/cardiff-penarth-road"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "national-tyres-cardiff",
+   "name": "National Tyres and Autocare",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Tyre and autocare centre"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Unit 5, Tollgate Close",
+   "postcode": "CF11 8TN",
+   "website": "https://www.national.co.uk/branch/135/cardiff-penarth-road-cf11/",
+   "phone": "+44 29 2023 3783",
+   "lat": 51.45973,
+   "lon": -3.19811,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27590778",
+    "https://www.national.co.uk/branch/135/cardiff-penarth-road-cf11/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "1st-self-access-storage",
+   "name": "1st Self Access Storage",
+   "type": "business",
+   "category": "industry",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Self storage"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penarth Road",
+   "postcode": "CF11 8TT",
+   "lat": 51.45964,
+   "lon": -3.1962,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27590851"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "silurian-scania",
+   "name": "Silurian Scania",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Truck dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penarth Road",
+   "postcode": "CF11 8UT",
+   "lat": 51.45837,
+   "lon": -3.19882,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27591421"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "white-dove-skoda",
+   "name": "White Dove Škoda",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Hadfield Road",
+   "postcode": "CF11 8WD",
+   "website": "https://www.whitedovegroup.co.uk/",
+   "lat": 51.46555,
+   "lon": -3.19971,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27628656",
+    "https://www.whitedovegroup.co.uk/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "burdens-cardiff",
+   "name": "Burdens",
+   "type": "business",
+   "category": "trades",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Builders merchant"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Brindley Road",
+   "postcode": "CF11 8TL",
+   "website": "https://www.burdens.co.uk/depot/cardiff",
+   "lat": 51.46481,
+   "lon": -3.20016,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27629535",
+    "https://www.burdens.co.uk/depot/cardiff"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "screwfix-cardiff-penarth-road",
+   "name": "Screwfix",
+   "type": "business",
+   "category": "home",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "DIY store"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "250 Penarth Road",
+   "postcode": "CF11 8TU",
+   "website": "https://www.screwfix.com/stores/KT2/cardiff-grangetown",
+   "lat": 51.45915,
+   "lon": -3.19827,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/93543792",
+    "https://www.screwfix.com/stores/KT2/cardiff-grangetown"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "the-pumping-station",
+   "name": "The Pumping Station",
+   "type": "business",
+   "category": "retail",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Antiques centre; Café"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penarth Road",
+   "postcode": "CF11 8TT",
+   "website": "https://www.thepumpingstation-cardiff.co.uk/",
+   "phone": "+44 29 2022 1085",
+   "hours": "Mo-Su 10:00-17:00",
+   "lat": 51.45679,
+   "lon": -3.19855,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/527228639",
+    "https://www.thepumpingstation-cardiff.co.uk/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true,
+   "socials": [
+    "https://www.facebook.com/pumpingstationantiques",
+    "https://www.instagram.com/thepumpingstationantiques"
+   ]
+  },
+  {
+   "id": "the-church-in-the-avenue",
+   "name": "The Church in the Avenue",
+   "type": "church",
+   "category": "faith",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Place of worship"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Leckwith Gospel Hall, Leckwith Avenue",
+   "postcode": "CF11 8HQ",
+   "website": "https://www.leckwith.info",
+   "lat": 51.47724,
+   "lon": -3.20263,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/680868376",
+    "https://www.leckwith.info"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "frf-toyota-cardiff",
+   "name": "FRF Toyota (Cardiff)",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Hadfield Road",
+   "postcode": "CF11 8AQ",
+   "website": "https://www.toyota.co.uk/dealers/frfcardiff",
+   "hours": "Mo-Fr 08:30-18:00; Sa 09:00-17:00; Su 10:00-16:00",
+   "lat": 51.46404,
+   "lon": -3.19625,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/702462684",
+    "https://www.toyota.co.uk/dealers/frfcardiff"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "lexus-cardiff",
+   "name": "Lexus Cardiff",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Hadfield Road",
+   "postcode": "CF11 8AQ",
+   "website": "https://www.lexus.co.uk/centres/cardiff",
+   "phone": "+44 29 2060 1142",
+   "lat": 51.46413,
+   "lon": -3.19545,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/702462685",
+    "https://www.lexus.co.uk/centres/cardiff"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "stratstone-land-rover",
+   "name": "Stratstone Land Rover",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "13-15 Hadfield Road",
+   "postcode": "CF11 8AQ",
+   "lat": 51.46478,
+   "lon": -3.19791,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/988466218"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "white-dove-suzuki",
+   "name": "White Dove Suzuki",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Car dealer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Hadfield Road",
+   "postcode": "CF11 8WD",
+   "website": "https://www.whitedovegroup.co.uk/suzuki/",
+   "lat": 51.46548,
+   "lon": -3.20103,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/988732859",
+    "https://www.whitedovegroup.co.uk/suzuki/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "ysgol-gymraeg-pwll-coch",
+   "name": "Ysgol Gymraeg Pwll Coch",
+   "type": "school",
+   "category": "education",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Welsh-medium primary school"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Lawrenny Avenue",
+   "postcode": "CF11 8BR",
+   "website": "https://www.ysgolpwllcoch.co.uk",
+   "email": "ysgolpwllcoch@caerdydd.gov.uk",
+   "phone": "+44 29 2037 3453",
+   "lat": 51.47503,
+   "lon": -3.21118,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/90045258",
+    "https://www.ysgolpwllcoch.co.uk"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "ninian-park-primary-school",
+   "name": "Ninian Park Primary School",
+   "type": "school",
+   "category": "education",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Primary school"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Virgil Street",
+   "postcode": "CF11 8TF",
+   "website": "https://www.ninianparkprm.cardiff.sch.uk",
+   "phone": "+44 29 20388991",
+   "lat": 51.46933,
+   "lon": -3.19442,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/86217308",
+    "https://www.ninianparkprm.cardiff.sch.uk"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "m-and-l-pvc-u",
+   "name": "M & L PVC-u",
+   "type": "business",
+   "category": "trades",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Glazier"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Leckwith Road",
+   "postcode": "",
+   "phone": "+44 29 2034 5320",
+   "lat": 51.47677,
+   "lon": -3.20322,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/90073730"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "hi-q-celtic-tyres",
+   "name": "Hi-Q Celtic Tyres",
+   "type": "business",
+   "category": "motors",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Tyre centre"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penarth Road",
+   "postcode": "CF11 8TX",
+   "lat": 51.45919,
+   "lon": -3.19864,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/93543789"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "planet-gymnastic",
+   "name": "Planet Gymnastic",
+   "type": "business",
+   "category": "sport",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Gymnastics and indoor play"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penarth Road",
+   "postcode": "CF11 8QF",
+   "lat": 51.45917,
+   "lon": -3.19664,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/way/27145709"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "canton-rfc",
+   "name": "Canton RFC",
+   "type": "club",
+   "category": "sport",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Rugby club"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Rugby and Athletic Club, Lawrenny Avenue",
+   "postcode": "CF11 8BR",
+   "food_rating": "5",
+   "food_rating_date": "2026-10-13",
+   "case": false,
+   "sources": [
+    "https://ratings.food.gov.uk/business/1597994"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "shining-stars-nursery-school",
+   "name": "Shining Stars Nursery School",
+   "type": "business",
+   "category": "education",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Day nursery"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Leckwith Gospel Hall, Leckwith Avenue",
+   "postcode": "CF11 8HQ",
+   "food_rating": "5",
+   "food_rating_date": "2025-12-08",
+   "case": false,
+   "sources": [
+    "https://ratings.food.gov.uk/business/1707304"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "kimis-catering",
+   "name": "Kimi's Catering",
+   "type": "business",
+   "category": "food",
+   "area": "Leckwith",
+   "labels": [
+    "Unverified",
+    "Mobile caterer"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Welsh Auto Parts Distribution, Bessemer Road",
+   "postcode": "CF11 8BA",
+   "food_rating": "AwaitingInspection",
+   "food_rating_date": "1901-01-01",
+   "case": false,
+   "sources": [
+    "https://ratings.food.gov.uk/business/2024079"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "bpas-cardiff",
+   "name": "BPAS Cardiff",
+   "type": "business",
+   "category": "health",
+   "area": "Llandough",
+   "labels": [
+    "Unverified",
+    "Clinic"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "First Floor, Cerys Ward, University Hospital Llandough, Penlan Road",
+   "postcode": "CF64 2XX",
+   "website": "https://www.bpas.org/contact-us/find-a-clinic/bpas-cardiff",
+   "phone": "0300 333 68 28",
+   "case": false,
+   "sources": [
+    "https://www.bpas.org/contact-us/find-a-clinic/bpas-cardiff"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "llandough-hospital-restaurant",
+   "name": "Llandough Hospital Restaurant",
+   "type": "business",
+   "category": "food",
+   "area": "Llandough",
+   "labels": [
+    "Unverified",
+    "Restaurant"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "University Hospital Llandough, Penlan Road",
+   "postcode": "CF64 2XX",
+   "lat": 51.44972,
+   "lon": -3.20231,
+   "case": false,
+   "sources": [
+    "https://www.openstreetmap.org/node/3662068254"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "a-m-t-roofing-penarth",
+   "name": "A.M.T Roofing Penarth",
+   "type": "business",
+   "category": "trades",
+   "area": "Llandough",
+   "labels": [
+    "Unverified",
+    "Roofing contractor"
+   ],
+   "description": "Added from public sources on 2027-01-02. Not yet verified with the business.",
+   "address": "Penlan Rise",
+   "postcode": "CF64 2LS",
+   "website": "https://facebook.com/p/AMT-Roofing-100063748024972/",
+   "phone": "+44 7464 879664",
+   "case": false,
+   "sources": [
+    "https://www.google.com/maps/place?q=place_id:ChIJf2aTZu0FbkgRHrRHfwtUthU",
+    "https://facebook.com/p/AMT-Roofing-100063748024972/"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  },
+  {
+   "id": "tang-soo-do-llandough",
+   "name": "Tang Soo Do Llandough",
+   "type": "club",
+   "category": "sport",
+   "area": "Llandough",
+   "labels": [
+    "Unverified",
+    "Martial arts classes"
+   ],
+   "description": "Tang Soo Do classes at Llandough War Memorial Hall. Mondays 18:30-19:30, Wednesdays 18:30 and Sundays 15:00. Tiny Tigers (age 4+) Mondays and Wednesdays 17:30-18:30. Other phone on the council page: 07427 009719.",
+   "address": "Llandough War Memorial Hall, Penlan Road",
+   "postcode": "CF64 2LT",
+   "email": "Nic13938.nh@gmail.com",
+   "phone": "07504 981572",
+   "case": false,
+   "sources": [
+    "https://www.llandough-cc.co.uk/Contacts_of_Local_Groups_20119.aspx"
+   ],
+   "last_checked": "2027-01-02",
+   "merged": 1,
+   "unverified": true
+  }
+ ]
+}
