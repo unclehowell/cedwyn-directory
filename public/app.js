@@ -58,7 +58,7 @@ function socn(u){var m=/(facebook|instagram|twitter|x|linkedin|tiktok|youtube)\.
 function card(e){
   var t=[];if(e.area)t.push(e.area);if(e.food_rating)t.push('Food hygiene '+e.food_rating);if(e.heritage)t.push(e.heritage);if(e.member)t.push('Member');
   var sub=(e.labels&&e.labels.length?e.labels.slice(0,2).join(' · '):(D.types[e.type]||''));
-  return '<li><button class="card" type="button" data-id="'+esc(e.id)+'"><h2>'+esc(e.name)+'</h2><p>'+esc(sub)+'</p><div class="tags">'+t.map(function(x){return x.indexOf('<span')===0?x:'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div></button>'+acts(e)+'</li>';
+  return '<li><button class="card" type="button" data-id="'+esc(e.id)+'"><h2 class="ghf-keep-case">'+esc(e.name)+'</h2><p>'+esc(sub)+'</p><div class="tags">'+t.map(function(x){return x.indexOf('<span')===0?x:'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div></button>'+acts(e)+'</li>';
 }
 function render(list,q){
   last=list;var r=$('#res');
@@ -86,7 +86,7 @@ function open(id){
   var e=D.entities.concat(MEM).filter(function(x){return x.id===id})[0];if(!e)return;
   var src=(e.sources||[]).map(function(u){return '<li><a href="'+esc(u)+'" rel="noopener">'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))+'</a></li>'}).join('');
   var desc=(e.description||'').replace(' ','');
-  $('#dlgc').innerHTML='<button class="ib x" type="button" id="dx" aria-label="Close">×</button><p class="kicker">'+esc(D.types[e.type]||(e.member?'Member':''))+(e.area?' · '+esc(e.area):'')+'</p><h1>'+esc(e.name)+'</h1>'+(desc?'<p class="lede">'+esc(desc)+'</p>':'')+facts(e)+
+  $('#dlgc').innerHTML='<button class="ib x" type="button" id="dx" aria-label="Close">×</button><p class="kicker">'+esc(D.types[e.type]||(e.member?'Member':''))+(e.area?' · '+esc(e.area):'')+'</p><h1 class="ghf-keep-case">'+esc(e.name)+'</h1>'+(desc?'<p class="lede">'+esc(desc)+'</p>':'')+facts(e)+
    (src?'<details class="src"><summary>Sources · last checked '+esc(e.last_checked||'')+'</summary><ul>'+src+'</ul></details>':'')+
    '<p class="own"><a class="btn" href="'+(e.member?'join/':'p/'+esc(e.id)+'/')+'">'+(e.member?'Update your profile':'Open full page')+'</a> <a href="join/?for='+esc(e.id)+'">Is this yours?</a></p>'+(e['case']?'':'');
   var d=$('#dlg');if(d.showModal&&!d.open)d.showModal();$('#dx').onclick=function(){d.close()};
