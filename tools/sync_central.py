@@ -5,18 +5,22 @@ public/data/central.json is a derived cache: never edit it by hand; the central 
 The Directory lists places, buildings and organisations (public/data/entities.json), not catalogue IDs, so its field set is
 per entity: for every entity whose name (or the name before any bracket) appears in a catalogue record's title or holder,
 the store holds those records (id, kind, title, date_display, date_sort, status, holder, page; newest first), keyed by the
-entity id, plus a count. Entities with no catalogue record are left out. The entity list is read from entities.json on
-every run, so an entity the directory adds is picked up with no hand-kept list. The file is rewritten only when a record
-it holds changed, and a run that cannot read the whole catalogue listing leaves it as it was. Run by
-.github/workflows/sync-central.yml every 6 hours. — Sion's Tab agent"""
+entity id, plus a count. Entities with no catalogue record are left out. The entity list is read from entities.json and
+entities-additions.json on every run, so an entity the directory adds is picked up with no hand-kept list. The file is
+rewritten only when a record it holds changed, and a run that cannot read the whole catalogue listing leaves it as it was.
+Run by .github/workflows/sync-central.yml every 6 hours. — Sion's Tab agent"""
 import json, sys, time, datetime, pathlib, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = 'https://cedwyn.bucklerfamily.estate/api/catalogue/'
 FIELDS = ('id', 'kind', 'title', 'date_display', 'date_sort', 'status', 'holder', 'page')
 KINDS = {'evidence', 'artifact', 'missing_record'}
 OUT = ROOT / 'public' / 'data' / 'central.json'   # served at /directory/data/central.json
-ents = [(e.get('id'), e.get('name')) for e in json.loads((ROOT / 'public' / 'data' / 'entities.json').read_text(encoding='utf-8')).get('entities', [])
-        if e.get('id') and e.get('name')]
+ents = []
+for _name in ('entities.json', 'entities-additions.json'):
+    _p = ROOT / 'public' / 'data' / _name
+    if _p.exists():
+        ents += [(e.get('id'), e.get('name')) for e in json.loads(_p.read_text(encoding='utf-8')).get('entities', [])
+                 if e.get('id') and e.get('name')]
 if not ents:
     sys.exit('no entities in public/data/entities.json; store left as it was')
 def names(n):
@@ -56,7 +60,7 @@ if prev.get('entities') == by:
     print('no change', sum(v['count'] for v in by.values())); sys.exit(0)
 doc = {
     'source': API.rstrip('/'),
-    'note': "The Directory webapp's own data store: for each entity in public/data/entities.json that a central-catalogue record "
+    'note': "The Directory webapp's own data store: for each entity in public/data/entities.json (and entities-additions.json) that a central-catalogue record "
             'names in its title or holder, those records. Derived and read-only; never edit by hand (tools/sync_central.py rewrites it).',
     'fields': list(FIELDS),
     'match': 'entity name (also the name before any bracket; names under 6 characters skipped) found in the record title or holder',
