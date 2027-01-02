@@ -1,4 +1,4 @@
-/* Cedwyn Estate directory — search, cards, profiles. v1.1.2 · Cedwyn editors */
+/* Cedwyn Estate directory — search, cards, profiles. v1.1.1 · Sion's Tab agent */
 (function(){
 var D=null,MEM=[],cat='',shown=24,last=[];
 var $=function(s){return document.querySelector(s)};
@@ -94,6 +94,10 @@ function open(id){
 }
 function run(){var q=$('#q').value.trim();shown=24;render(search(q),q);}
 var EX=['fix my car','cater a party','teach my kids','show me local history'];
+function setDataDate(){
+  var el=$('#datadate');
+  if(el&&D&&D.generated)el.textContent='Directory data last generated '+D.generated+'.';
+}
 function init(){
   $('#ex').innerHTML=EX.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
   $('#ex').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;$('#q').value=b.textContent;run()};
@@ -111,7 +115,7 @@ function init(){
   run();
   var m=/^#\/p\/(.+)$/.exec(location.hash);if(m)open(decodeURIComponent(m[1]));
 }
-fetch('data/entities.json').then(function(r){return r.json()}).then(function(d){D=d;init();
+fetch('data/entities.json').then(function(r){return r.json()}).then(function(d){D=d;setDataDate();init();
   fetch('/api/members').then(function(r){return r.ok?r.json():{members:[]}}).then(function(m){MEM=(m.members||[]).map(function(x){x.member=true;x.type=x.type||'member';return x});if(MEM.length)run()}).catch(function(){});
 });
 })();
