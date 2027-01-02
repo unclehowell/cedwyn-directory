@@ -75,3 +75,8 @@ footer p{margin:4px 0}
 .acts{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 7px}
 .acts .act{font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.2}
 #res li>.acts{margin:3px 0 7px}
+html.ghf-shell .card{border-radius:12px!important}
+html.ghf-shell .tl,html.ghf-shell .join,html.ghf-shell .ex button,html.ghf-shell .more,html.ghf-shell .act,html.ghf-shell .tag{border-radius:999px!important}
+html.ghf-shell .btn{border-radius:10px!important}
+html.ghf-shell .ib,html.ghf-shell .note,html.ghf-shell .jf fieldset,html.ghf-shell .jf input:not([type=radio]):not([type=checkbox]),html.ghf-shell .jf select,html.ghf-shell .jf textarea{border-radius:9px!important}
+html.ghf-shell dialog{border-radius:14px!important}
