@@ -9,4 +9,4 @@ Every PR must change `CHANGELOG.md`, `README.md` and `agent.md`, and must includ
 
 — Freebuff-directory
 
-Version 1.1.2: compact landing, listings pushed up, no stale-data banner; data as-of in footer only.
+Version 1.1.2: compact landing, listings pushed up, no stale-data banner or 307 count; discreet data date in footer only. Preview deployment `c83f22b2-6781-4bde-978a-1bfa66226e77` at https://c83f22b2.bucklerfamily-directory.pages.dev (non-production, project `bucklerfamily-directory`, branch `fix/version-cache-key-drift`). Rollback: delete that deployment; production is unchanged.
